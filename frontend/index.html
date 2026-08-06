@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Netkode Audits - Enterprise Network Intelligence & Compliance Platform</title>
+  <title>Netkode Wifi Audits - Enterprise Network Intelligence & Compliance Platform</title>
   <meta name="description" content="Cinematic automated network compliance, security audits, and configuration analysis. Built to defend enterprise infrastructure.">
   <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -33,7 +33,7 @@
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><path d="M2 12h20"/>
         </svg>
-        <span>Netkode</span>
+        <span>Netkode Wifi</span>
       </a>
       <nav class="nav-links">
         <a href="#" class="nav-link">Home</a>
@@ -135,9 +135,9 @@
           </div>
         </div>
       </div>
-      <div class="cyber-card" style="padding: 0; height: 420px; overflow: hidden; display: flex; justify-content: center; align-items: center; background: rgba(0,0,0,0.3); border-color: rgba(192, 132, 252, 0.15);">
+      <div class="cyber-card code-preview-card">
         <!-- Floating wireframe globe / code stream visual -->
-        <pre style="color: var(--accent-blue); font-size: 0.75rem; font-family: monospace; line-height: 1.3; opacity: 0.65; width: 100%; height: 100%; padding: 2rem; overflow: hidden;">
+        <pre class="code-preview-text">
 ! Running configuration parsing engine active
 ! Target device: Cisco Catalyst 9300 Core Switch
 ! Model match: WS-C9300-48UXM
@@ -167,7 +167,7 @@ line vty 0 4
   </section>
 
   <!-- 5. Interactive Network Visualization -->
-  <section class="section-container" style="background: rgba(0, 0, 0, 0.1); border-radius: 40px; padding: 6rem 2.5rem;">
+  <section class="section-container section-container-highlight">
     <div class="section-header">
       <span class="section-badge">Live Visualization Engine</span>
       <h2 class="section-title">Interactive Enterprise Network Topology</h2>
@@ -177,11 +177,11 @@ line vty 0 4
     <div class="glass-container showcase-viewport" style="padding: 1rem;">
       <div id="canvas-showcase-3d" style="width: 100%; height: 100%;"></div>
       <div class="showcase-overlay">
-        <h4 style="color: white; font-size: 0.95rem; margin-bottom: 4px; display: flex; align-items: center; gap: 6px;">
+        <h4 class="showcase-overlay-title">
           <span style="width: 8px; height: 8px; border-radius: 50%; background: var(--accent-green);"></span>
           Interactive Topology Map
         </h4>
-        <p style="color: var(--text-muted); font-size: 0.8rem;">Drag and rotate the topology canvas using your mouse cursor. Nodes simulate network devices and green points represent active packets.</p>
+        <p class="showcase-overlay-text">Drag and rotate the topology canvas using your mouse cursor. Nodes simulate network devices and green points represent active packets.</p>
       </div>
     </div>
   </section>
@@ -670,13 +670,13 @@ line vty 0 4
   <!-- 13. Call To Action (Pricing / Trigger) -->
   <section id="cta" class="section-container">
     <div class="cta-banner" style="display: flex; flex-direction: column; align-items: center; gap: 1.5rem;">
-      <h2 style="font-size: 3rem; font-weight: 800; color: #fff; line-height: 1.1; letter-spacing: -1.5px; max-width: 800px;">
+      <h2 class="cta-title">
         Start Auditing Your Enterprise Network Infrastructure Today
       </h2>
-      <p style="color: var(--text-muted); font-size: 1.15rem; max-width: 600px;">
+      <p class="cta-subtitle">
         Verify configurations, enforce security baselines, and receive secure OTP verification logs instantly.
       </p>
-      <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+      <div class="cta-buttons">
         <button id="btn-cta-getstarted" class="btn-primary" style="margin: 0;">
           <span>Get Started</span>
         </button>
@@ -695,7 +695,7 @@ line vty 0 4
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
             <circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><path d="M2 12h20"/>
           </svg>
-          <span>Netkode</span>
+          <span>Netkode Wifi</span>
         </a>
         <p style="color: var(--text-muted); font-size: 0.85rem; line-height: 1.6;">
           Cinematic automated network compliance, security audits, and configuration analysis. Built to defend modern enterprise infrastructure.
@@ -727,7 +727,7 @@ line vty 0 4
       </div>
     </div>
     <div class="footer-bottom">
-      <span>&copy; 2026 Netkode Audits. All rights reserved.</span>
+      <span>&copy; 2026 Netkode Wifi Audits. All rights reserved.</span>
       <div style="display: flex; gap: 1.5rem;">
         <a href="#" style="color: var(--text-muted); text-decoration: none;">Privacy Policy</a>
         <a href="#" style="color: var(--text-muted); text-decoration: none;">Terms of Service</a>

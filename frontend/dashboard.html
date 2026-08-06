@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Operations Center - Netkode Enterprise NOC Portal</title>
+  <title>Operations Center - Netkode Wifi Enterprise NOC Portal</title>
   <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -71,17 +71,18 @@
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><path d="M2 12h20"/>
         </svg>
-        <span>Netkode Operations</span>
+        <span class="logo-text-desktop">Netkode Wifi Operations</span>
+        <span class="logo-text-mobile">Netkode Wifi</span>
       </a>
       
-      <div style="display: flex; align-items: center; gap: 1.5rem;">
-        <span style="font-size: 0.8rem; background: rgba(0, 229, 255, 0.08); border: 1px solid rgba(0, 229, 255, 0.2); padding: 4px 12px; border-radius: 20px; color: var(--accent-blue); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">
+      <div class="nav-actions-right" style="display: flex; align-items: center; gap: 1.5rem;">
+        <span class="noc-status-badge" style="font-size: 0.8rem; background: rgba(0, 229, 255, 0.08); border: 1px solid rgba(0, 229, 255, 0.2); padding: 4px 12px; border-radius: 20px; color: var(--accent-blue); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">
           NOC PORTAL ACTIVE
         </span>
         
         <!-- Logout Button in Top Header -->
-        <button id="btn-logout" class="btn-primary" style="margin: 0; padding: 0.55rem 1.25rem; font-size: 0.8rem; background: linear-gradient(135deg, var(--accent-red) 0%, #d81b60 100%); box-shadow: 0 4px 15px rgba(216, 27, 96, 0.2); border-radius: 10px;">
-          <span>Log Out</span>
+        <button id="btn-logout" class="btn-primary btn-logout-mobile" style="margin: 0; padding: 0.55rem 1.25rem; font-size: 0.8rem; background: linear-gradient(135deg, var(--accent-red) 0%, #d81b60 100%); box-shadow: 0 4px 15px rgba(216, 27, 96, 0.2); border-radius: 10px;">
+          <span class="logout-text">Log Out</span>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 4px; display: inline-block; vertical-align: middle;">
             <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
             <polyline points="16 17 21 12 16 7"/>

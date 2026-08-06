@@ -379,6 +379,12 @@ body {
   margin: 0 auto;
 }
 
+.section-container-highlight {
+  background: rgba(255, 255, 255, 0.02) !important;
+  border-radius: 40px !important;
+  padding: 6rem 2.5rem !important;
+}
+
 .section-header {
   text-align: center;
   margin-bottom: 5.5rem;
@@ -507,6 +513,29 @@ body {
   color: var(--text-muted);
   font-size: 0.95rem;
   line-height: 1.6;
+}
+
+.code-preview-card {
+  padding: 0 !important;
+  height: 420px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.3) !important;
+  border-color: rgba(192, 132, 252, 0.15) !important;
+}
+
+.code-preview-text {
+  color: var(--accent-blue) !important;
+  font-size: 0.75rem !important;
+  font-family: monospace !important;
+  line-height: 1.3 !important;
+  opacity: 0.65;
+  width: 100%;
+  height: 100%;
+  padding: 2rem !important;
+  overflow: hidden;
 }
 
 /* stats counter cards */
@@ -720,6 +749,30 @@ body {
   margin: 4rem auto;
   position: relative;
   overflow: hidden;
+}
+
+.cta-title {
+  font-size: 3rem;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.1;
+  letter-spacing: -1.5px;
+  max-width: 800px;
+  margin: 0 auto 1.5rem;
+}
+
+.cta-subtitle {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 1.15rem;
+  max-width: 600px;
+  margin: 0 auto 1.5rem;
+}
+
+.cta-buttons {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+  justify-content: center;
 }
 
 .cta-banner::after {
@@ -1143,6 +1196,12 @@ body.light-mode {
   --box-shadow-glow: 0 15px 35px rgba(0, 188, 212, 0.06);
 }
 
+body.light-mode .hero-title {
+  background: linear-gradient(120deg, #111827 40%, var(--text-muted) 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
 body.light-mode .nav-header {
   background: rgba(243, 244, 246, 0.4);
   border-bottom-color: rgba(0, 0, 0, 0.05);
@@ -1161,7 +1220,6 @@ body.light-mode .timeline-flow .step-num,
 body.light-mode .device-logo-name,
 body.light-mode .testimonial-card p,
 body.light-mode .testimonial-card h4,
-body.light-mode .cta-banner h2,
 body.light-mode .footer-col h4,
 body.light-mode .footer-bottom,
 body.light-mode .noc-panel-title,
@@ -1175,6 +1233,16 @@ body.light-mode .cyber-card pre {
   background: rgba(0,0,0,0.02);
   border-radius: 12px;
   color: #0369a1;
+}
+
+body.light-mode .code-preview-card {
+  background: rgba(0, 0, 0, 0.03) !important;
+  border-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+body.light-mode .code-preview-text {
+  color: #0369a1 !important;
+  opacity: 0.85;
 }
 
 body.light-mode .btn-secondary {
@@ -1784,9 +1852,36 @@ body.light-mode .mobile-menu-toggle-btn {
   transition: var(--transition-smooth);
 }
 
+.showcase-overlay-title {
+  color: white;
+  font-size: 0.95rem;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.showcase-overlay-text {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
 body.light-mode .showcase-overlay {
   background: rgba(255, 255, 255, 0.95);
   border-color: rgba(0, 0, 0, 0.05);
+}
+
+body.light-mode .showcase-overlay-title {
+  color: #111827 !important;
+}
+
+body.light-mode .showcase-overlay-text {
+  color: #4b5563 !important;
+}
+
+body.light-mode .section-container-highlight {
+  background: rgba(0, 0, 0, 0.02) !important;
 }
 
 /* Plans Grid container for Dashboard */
@@ -1798,7 +1893,7 @@ body.light-mode .showcase-overlay {
 }
 
 /* Responsive Media Queries */
-@media (max-width: 768px) {
+@media (max-width: 992px) {
   /* Toggle Hamburger display */
   .mobile-menu-toggle-btn {
     display: flex;
@@ -1985,13 +2080,38 @@ body.light-mode .showcase-overlay {
   }
 }
 
+.logo-text-mobile {
+  display: none;
+}
+
 @media (max-width: 580px) {
   .dashboard-body {
     padding-top: 4.5rem;
   }
   
-  .nav-header .nav-container span[style*="NOC PORTAL ACTIVE"] {
-    display: none;
+  .logo-text-desktop {
+    display: none !important;
+  }
+  .logo-text-mobile {
+    display: inline !important;
+  }
+  .noc-status-badge {
+    display: none !important;
+  }
+  .logout-text {
+    display: none !important;
+  }
+  .btn-logout-mobile {
+    padding: 0.5rem 0.65rem !important;
+  }
+  .btn-logout-mobile svg {
+    margin-left: 0 !important;
+  }
+  .nav-actions-right {
+    gap: 0.5rem !important;
+  }
+  .noc-viewport-instructions {
+    display: none !important;
   }
   
   .dial-container {
@@ -2000,6 +2120,156 @@ body.light-mode .showcase-overlay {
   
   .noc-panel {
     padding: 1.25rem;
+  }
+
+  /* Mobile Font Size Reductions & Spacing Improvements */
+  .section-container {
+    padding: 2.5rem 1rem !important;
+  }
+
+  .section-header {
+    margin-bottom: 2rem !important;
+  }
+
+  .section-title {
+    font-size: 1.65rem !important;
+    line-height: 1.2 !important;
+    letter-spacing: -0.5px !important;
+  }
+
+  .hero-section {
+    padding: 5.5rem 1rem 1.5rem !important;
+    gap: 1.25rem !important;
+  }
+
+  .hero-title {
+    font-size: 1.95rem !important;
+    line-height: 1.2 !important;
+    letter-spacing: -0.8px !important;
+  }
+
+  .hero-subtitle {
+    font-size: 0.9rem !important;
+    line-height: 1.5 !important;
+  }
+
+  /* Stacking hero actions vertically */
+  .hero-actions {
+    flex-direction: column !important;
+    width: 100% !important;
+    gap: 0.65rem !important;
+    margin-top: 1.25rem !important;
+  }
+
+  .hero-actions button,
+  .hero-actions a.btn-secondary {
+    width: 100% !important;
+    justify-content: center !important;
+    padding: 0.75rem 1rem !important;
+    font-size: 0.85rem !important;
+  }
+
+  /* Stat cards adjustments */
+  .stat-counter-card {
+    padding: 1.25rem 0.75rem !important;
+  }
+
+  .stat-counter-num {
+    font-size: 2.35rem !important;
+    margin-bottom: 0.25rem !important;
+    letter-spacing: -1px !important;
+  }
+
+  .stat-counter-label {
+    font-size: 0.75rem !important;
+  }
+
+  /* Compact Horizontal Stepper */
+  .process-step-item {
+    padding: 0.4rem 0.7rem !important;
+    gap: 4px !important;
+  }
+
+  .process-step-item .step-badge-num {
+    width: 20px !important;
+    height: 20px !important;
+    font-size: 0.7rem !important;
+  }
+
+  .process-step-text h4 {
+    font-size: 0.7rem !important;
+  }
+
+  /* CTA Banner mobile adjustments */
+  .cta-banner {
+    padding: 2.5rem 1rem !important;
+    margin: 1.5rem 1rem !important;
+    border-radius: 20px !important;
+  }
+
+  .cta-title {
+    font-size: 1.65rem !important;
+    line-height: 1.2 !important;
+    letter-spacing: -0.8px !important;
+  }
+
+  .cta-subtitle {
+    font-size: 0.9rem !important;
+    line-height: 1.4 !important;
+    margin-bottom: 1.25rem !important;
+  }
+
+  .cta-buttons {
+    flex-direction: column !important;
+    width: 100% !important;
+    gap: 0.65rem !important;
+  }
+
+  .cta-buttons button {
+    width: 100% !important;
+    justify-content: center !important;
+    padding: 0.75rem 1rem !important;
+    font-size: 0.85rem !important;
+  }
+
+  /* Footer responsiveness */
+  .cyber-footer {
+    padding: 2.5rem 1rem 1.5rem !important;
+  }
+
+  .footer-grid {
+    gap: 2rem !important;
+  }
+
+  .footer-col {
+    text-align: center !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+
+  .footer-col .nav-logo {
+    justify-content: center !important;
+    margin-bottom: 1rem !important;
+  }
+
+  .footer-col p {
+    text-align: center !important;
+    margin: 0 auto !important;
+    max-width: 320px !important;
+  }
+
+  .footer-col h4 {
+    margin-bottom: 1.25rem !important;
+  }
+
+  .footer-col ul {
+    align-items: center !important;
+  }
+
+  .footer-col ul a:hover {
+    padding-left: 0 !important;
+    transform: translateY(-2px) !important;
   }
 }
 
