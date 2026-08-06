@@ -1733,3 +1733,274 @@ body.light-mode .mobile-mock-frame {
   margin-bottom: 2px;
 }
 
+/* ============================================================
+   RESPONSIVE DESIGN & ADAPTIVE LAYOUT MEDIA QUERIES
+   ============================================================ */
+
+/* Hamburger Menu Button */
+.mobile-menu-toggle-btn {
+  display: none;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: white;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition-smooth);
+}
+
+.mobile-menu-toggle-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(0, 229, 255, 0.3);
+  transform: scale(1.05);
+}
+
+body.light-mode .mobile-menu-toggle-btn {
+  background: rgba(0, 0, 0, 0.03);
+  border-color: rgba(0, 0, 0, 0.06);
+  color: #4b5563;
+}
+
+/* Showcase Viewport Container styling */
+.showcase-viewport {
+  position: relative;
+  height: 500px;
+  overflow: hidden;
+}
+
+.showcase-overlay {
+  position: absolute;
+  bottom: 2rem;
+  left: 2rem;
+  background: rgba(3, 5, 8, 0.9);
+  padding: 1rem 1.5rem;
+  border-radius: 16px;
+  border: 1px solid var(--glass-border);
+  max-width: 280px;
+  z-index: 10;
+  transition: var(--transition-smooth);
+}
+
+body.light-mode .showcase-overlay {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: rgba(0, 0, 0, 0.05);
+}
+
+/* Plans Grid container for Dashboard */
+.noc-plans-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+/* Responsive Media Queries */
+@media (max-width: 768px) {
+  /* Toggle Hamburger display */
+  .mobile-menu-toggle-btn {
+    display: flex;
+  }
+
+  /* Slide-out Navigation Drawer */
+  .nav-links {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 290px;
+    height: 100vh;
+    background: rgba(8, 13, 22, 0.98);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    border-left: 1px solid var(--glass-border);
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding: 7.5rem 2rem 2rem;
+    gap: 1.25rem;
+    z-index: 999;
+    transition: var(--transition-smooth);
+    box-shadow: -10px 0 35px rgba(0, 0, 0, 0.6);
+  }
+
+  body.light-mode .nav-links {
+    background: rgba(243, 244, 246, 0.98);
+    border-left-color: rgba(0, 0, 0, 0.08);
+    box-shadow: -10px 0 35px rgba(0, 0, 0, 0.12);
+  }
+
+  .nav-links.active {
+    right: 0;
+  }
+
+  .nav-link {
+    font-size: 1.15rem;
+    width: 100%;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+  }
+
+  body.light-mode .nav-link {
+    border-bottom-color: rgba(0, 0, 0, 0.04);
+  }
+
+  .btn-signin {
+    width: 100%;
+    justify-content: center;
+    margin-top: 1.5rem;
+  }
+
+  /* Core Spacings & Layout Refinements */
+  .section-container {
+    padding: 4.5rem 1.5rem;
+  }
+
+  .section-header {
+    margin-bottom: 3.5rem;
+  }
+
+  .section-title {
+    font-size: 2.15rem;
+    letter-spacing: -0.5px;
+  }
+
+  .hero-section {
+    padding: 7rem 1.25rem 2rem;
+    gap: 1.5rem;
+  }
+
+  .hero-title {
+    font-size: 2.75rem;
+    letter-spacing: -1px;
+  }
+
+  .hero-subtitle {
+    font-size: 1.05rem;
+  }
+
+  .cta-banner {
+    padding: 3.5rem 1.5rem;
+    margin: 2rem 1.25rem;
+    border-radius: 24px;
+  }
+
+  .cta-banner h2 {
+    font-size: 2.15rem;
+    letter-spacing: -0.5px;
+  }
+
+  /* 3D Showcase adjustments */
+  .showcase-viewport {
+    height: 340px;
+  }
+
+  .showcase-overlay {
+    bottom: 1rem;
+    left: 1rem;
+    right: 1rem;
+    max-width: none;
+    padding: 0.75rem 1rem;
+  }
+
+  /* Horizontal Steps Sidebar Tab Selector */
+  .process-sidebar {
+    flex-direction: row !important;
+    overflow-x: auto !important;
+    padding-bottom: 12px !important;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: 0.75rem !important;
+    width: 100%;
+  }
+
+  .process-step-item {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    max-width: 240px;
+    padding: 0.8rem 1.1rem !important;
+    scroll-snap-align: start;
+    margin: 0 !important;
+  }
+
+  .process-step-item:hover {
+    transform: translateY(-2px) !important;
+  }
+
+  .process-step-item.active {
+    border-left: 1px solid rgba(0, 229, 255, 0.3) !important;
+    border-bottom: 4px solid var(--accent-blue) !important;
+  }
+
+  body.light-mode .process-step-item.active {
+    border-bottom-color: #00acc1 !important;
+  }
+
+  .process-step-text p {
+    display: none;
+  }
+
+  .process-simulator-screen {
+    min-height: 380px !important;
+    padding: 1.5rem !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-title {
+    font-size: 2.4rem;
+  }
+  
+  .hero-3d-canvas {
+    height: 280px;
+  }
+}
+
+/* Dashboard NOC Grid Responsiveness */
+@media (min-width: 781px) and (max-width: 1100px) {
+  .noc-plans-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 1100px) {
+  .noc-right {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 780px) {
+  .noc-right {
+    grid-column: span 1;
+  }
+  
+  .noc-viewport-container {
+    height: 340px;
+  }
+  
+  .terminal-window {
+    height: 150px;
+  }
+}
+
+@media (max-width: 580px) {
+  .dashboard-body {
+    padding-top: 4.5rem;
+  }
+  
+  .nav-header .nav-container span[style*="NOC PORTAL ACTIVE"] {
+    display: none;
+  }
+  
+  .dial-container {
+    height: 120px;
+  }
+  
+  .noc-panel {
+    padding: 1.25rem;
+  }
+}
+
+
