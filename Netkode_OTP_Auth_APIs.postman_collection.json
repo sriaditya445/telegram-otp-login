@@ -1,0 +1,154 @@
+{
+	"info": {
+		"_postman_id": "8bfa51b7-d1a2-4aef-b20f-02df595b111a",
+		"name": "Netkode OTP Auth API Collection",
+		"description": "API collection for testing Netkode's Telegram-based OTP authentication, login system, and plan subscription services.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Get Bot Status",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/bot-status",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"bot-status"
+					]
+				},
+				"description": "Returns the status of the Telegram bot (polling vs. simulator mode) and its official username."
+			},
+			"response": []
+		},
+		{
+			"name": "Send OTP Code",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"mobile\": \"9390639470\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/sendOTP",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"sendOTP"
+					]
+				},
+				"description": "Generates a 6-digit OTP code and dispatches it to the Telegram account linked with the specified mobile number."
+			},
+			"response": []
+		},
+		{
+			"name": "Verify OTP Code",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"mobile\": \"9390639470\",\n    \"otp\": \"123456\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/verifyOTP",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"verifyOTP"
+					]
+				},
+				"description": "Validates the submitted 6-digit OTP code against the mobile number session."
+			},
+			"response": []
+		},
+		{
+			"name": "Subscribe to Wi-Fi Plan",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"mobile\": \"9390639470\",\n    \"planName\": \"Silver Ultra\",\n    \"price\": \"₹499\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/subscribe-plan",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"subscribe-plan"
+					]
+				},
+				"description": "Triggers a simulated plan subscription and dispatches a billing details invoice to the user's Telegram."
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:5000",
+			"type": "string"
+		}
+	]
+}

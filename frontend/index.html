@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Netkode Audits - Enterprise Network Intelligence & Compliance Platform</title>
+  <meta name="description" content="Cinematic automated network compliance, security audits, and configuration analysis. Built to defend enterprise infrastructure.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Starfield background canvas -->
+  <canvas id="bg-particle-canvas"></canvas>
+
+  <!-- Futuristic Ambient Background Layers -->
+  <div class="bg-ambient">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+  </div>
+  <div class="cyber-grid"></div>
+
+  <!-- Toast Notification Wrapper -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- 1. Transparent Header -->
+  <header class="nav-header" id="nav-header">
+    <div class="nav-container">
+      <a href="#" class="nav-logo">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><path d="M2 12h20"/>
+        </svg>
+        <span>Netkode</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#" class="nav-link">Home</a>
+        <a href="#about" class="nav-link">Solutions</a>
+        <a href="#solutions" class="nav-link">Products</a>
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#vendors" class="nav-link">Enterprise</a>
+        <a href="#cta" class="nav-link">Pricing</a>
+        <a href="#footer" class="nav-link">Contact</a>
+        <button id="btn-signin" class="btn-signin">
+          <i data-lucide="shield-check" style="width: 16px; height: 16px;"></i>
+          <span>Login Portal</span>
+        </button>
+        <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle theme" style="margin-left: 8px;">
+          <svg class="sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 2. Hero Section -->
+  <section class="hero-section">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span style="display:inline-block; width:6px; height:6px; border-radius:50%; background:#00e5ff; box-shadow:0 0 8px #00e5ff;"></span>
+        <span>Enterprise Network Intelligence Platform</span>
+      </div>
+      <h1 class="hero-title">AI-Powered Network Compliance</h1>
+      <p class="hero-subtitle">
+        Automatically scan multi-vendor core routers, firewalls, and switches. Validate configurations against global security templates and compliance policies.
+      </p>
+      <div class="hero-actions">
+        <button id="btn-start-audit" class="btn-primary">
+          <span>Start Free Audit</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </button>
+        <a href="#about" class="btn-secondary">Explore Platform</a>
+        <a href="#preview" class="btn-secondary">Watch Demo</a>
+      </div>
+    </div>
+    <div class="hero-3d-canvas">
+      <div id="canvas-hero-3d" style="width: 100%; height: 100%;"></div>
+    </div>
+  </section>
+
+  <!-- 3. Animated Statistics -->
+  <section class="section-container" style="padding-top: 2rem; padding-bottom: 4rem;">
+    <div class="grid-4col glass-container" style="padding: 2rem;">
+      <div class="stat-counter-card">
+        <div class="stat-counter-num" data-target="10000" data-plus="true">0</div>
+        <div class="stat-counter-label">Devices Audited</div>
+      </div>
+      <div class="stat-counter-card">
+        <div class="stat-counter-num" data-target="500" data-plus="true">0</div>
+        <div class="stat-counter-label">Enterprise Clients</div>
+      </div>
+      <div class="stat-counter-card">
+        <div class="stat-counter-num" data-target="99.99" data-unit="%">0</div>
+        <div class="stat-counter-label">Compliance Accuracy</div>
+      </div>
+      <div class="stat-counter-card">
+        <div class="stat-counter-num" data-target="120" data-plus="true">0</div>
+        <div class="stat-counter-label">Countries Support</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. About Section -->
+  <section id="about" class="section-container">
+    <div class="grid-2col" style="align-items: center; gap: 4rem;">
+      <div>
+        <span class="section-badge">Autonomous Audit Engine</span>
+        <h2 class="section-title">AI Powered Security & Risk Verification</h2>
+        <p style="color: var(--text-muted); margin-bottom: 2rem;">
+          Traditional configuration management is slow and prone to errors. Netkode Audits evaluates thousands of configuration variables dynamically, using automated golden templates to identify drift, unauthorized VLAN configurations, or unauthenticated routing links.
+        </p>
+        <div style="display: flex; flex-direction: column; gap: 1rem;">
+          <div style="display: flex; gap: 12px; align-items: flex-start;">
+            <i data-lucide="shield-alert" style="color: var(--accent-blue); flex-shrink: 0; margin-top: 3px;"></i>
+            <div>
+              <h4 style="color: white; font-weight: 600;">Configuration Validation</h4>
+              <p style="color: var(--text-muted); font-size: 0.9rem;">Instantly check security attributes across ACL profiles, SSH logins, and console configurations.</p>
+            </div>
+          </div>
+          <div style="display: flex; gap: 12px; align-items: flex-start;">
+            <i data-lucide="target" style="color: var(--accent-purple); flex-shrink: 0; margin-top: 3px;"></i>
+            <div>
+              <h4 style="color: white; font-weight: 600;">Golden Template Matching</h4>
+              <p style="color: var(--text-muted); font-size: 0.9rem;">Enforce configuration parity across remote branches, data centers, and multi-cloud gateways.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="cyber-card" style="padding: 0; height: 420px; overflow: hidden; display: flex; justify-content: center; align-items: center; background: rgba(0,0,0,0.3); border-color: rgba(192, 132, 252, 0.15);">
+        <!-- Floating wireframe globe / code stream visual -->
+        <pre style="color: var(--accent-blue); font-size: 0.75rem; font-family: monospace; line-height: 1.3; opacity: 0.65; width: 100%; height: 100%; padding: 2rem; overflow: hidden;">
+! Running configuration parsing engine active
+! Target device: Cisco Catalyst 9300 Core Switch
+! Model match: WS-C9300-48UXM
+hostname NOC-CORE-SW-01
+!
+username secure_admin privilege 15 secret 9 $9$F92A...
+ip domain-name netkode.enterprise
+!
+interface TenGigabitEthernet1/0/1
+ description TRUNK-TO-DISTRIBUTION-01
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20,50,100
+ spanning-tree portfast disable
+!
+line vty 0 4
+ transport input ssh
+ login authentication default
+!
+# CIS Benchmark Violations Found:
+# [WARN] Unencrypted SNMP communities detected
+# [CRIT] SSH Key size is below 2048 bits
+# [INFO] Vlan 1 active but unassigned interfaces present
+# Compliance score calculated: 89.2%
+        </pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Interactive Network Visualization -->
+  <section class="section-container" style="background: rgba(0, 0, 0, 0.1); border-radius: 40px; padding: 6rem 2.5rem;">
+    <div class="section-header">
+      <span class="section-badge">Live Visualization Engine</span>
+      <h2 class="section-title">Interactive Enterprise Network Topology</h2>
+      <p class="section-subtitle">A real-time WebGL rendering of active network segments. Hover over nodes to highlight connection routes, simulate packet transfer, and rotate camera views.</p>
+    </div>
+    
+    <div class="glass-container" style="padding: 1rem; position: relative; height: 500px; overflow: hidden;">
+      <div id="canvas-showcase-3d" style="width: 100%; height: 100%;"></div>
+      <div style="position: absolute; bottom: 2rem; left: 2rem; background: rgba(3,5,8,0.9); padding: 1rem 1.5rem; border-radius: 16px; border: 1px solid var(--glass-border); max-width: 280px; z-index: 10;">
+        <h4 style="color: white; font-size: 0.95rem; margin-bottom: 4px; display: flex; align-items: center; gap: 6px;">
+          <span style="width: 8px; height: 8px; border-radius: 50%; background: var(--accent-green);"></span>
+          Interactive Topology Map
+        </h4>
+        <p style="color: var(--text-muted); font-size: 0.8rem;">Drag and rotate the topology canvas using your mouse cursor. Nodes simulate network devices and green points represent active packets.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Solutions Section -->
+  <section id="solutions" class="section-container">
+    <div class="section-header">
+      <span class="section-badge">Comprehensive Auditing</span>
+      <h2 class="section-title">Deep Configuration Analytics</h2>
+      <p class="section-subtitle">Multi-layered auditing modules built to cover all routing protocols, core switch frameworks, and firewalls.</p>
+    </div>
+
+    <div class="grid-3col">
+      <div class="cyber-card">
+        <div class="card-icon"><i data-lucide="route"></i></div>
+        <h3>Router Audits</h3>
+        <p>Ensure routing updates are securely signed. Analyze static routes, OSPF networks, BGP routes, and loopback settings.</p>
+      </div>
+      <div class="cyber-card">
+        <div class="card-icon"><i data-lucide="network"></i></div>
+        <h3>Switch Audits</h3>
+        <p>Verify VLAN trunks, STP root bridge security settings, native VLAN mismatches, and access port rules.</p>
+      </div>
+      <div class="cyber-card">
+        <div class="card-icon"><i data-lucide="shield-check"></i></div>
+        <h3>Firewall Rules</h3>
+        <p>Detect firewall rule shadows, redundant security profiles, insecure interface zones, and permissive source rules.</p>
+      </div>
+      <div class="cyber-card">
+        <div class="card-icon"><i data-lucide="wifi"></i></div>
+        <h3>Wireless & Controllers</h3>
+        <p>Validate WPA3 security settings, guest network isolation configurations, and controller management settings.</p>
+      </div>
+      <div class="cyber-card">
+        <div class="card-icon"><i data-lucide="key-round"></i></div>
+        <h3>AAA Configurations</h3>
+        <p>Verify TACACS+ or RADIUS authentication keys, console session time limits, and fallback login methods.</p>
+      </div>
+      <div class="cyber-card">
+        <div class="card-icon"><i data-lucide="globe"></i></div>
+        <h3>DNS, SNMP & NTP</h3>
+        <p>Ensure DNS queries are encrypted, SNMP community strings are secure, and time servers sync across all nodes.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. How Platform Works (Timeline) -->
+  <section id="process" class="section-container">
+    <div class="section-header">
+      <span class="section-badge">Workflow Process</span>
+      <h2 class="section-title">How the Platform Analyzes Infrastructure</h2>
+      <p class="section-subtitle">A fully automated compliance pathway, executing in milliseconds.</p>
+    </div>
+
+    <div class="process-container-grid">
+      <!-- Left Column: Compact Steps Sidebar Selector -->
+      <div class="process-sidebar">
+        <div class="process-step-item active" data-step="0">
+          <div class="step-badge-num">1</div>
+          <div class="process-step-text">
+            <h4>Upload Config</h4>
+            <p>Provide network configs as raw text files or direct inputs.</p>
+          </div>
+        </div>
+        <div class="process-step-item" data-step="1">
+          <div class="step-badge-num">2</div>
+          <div class="process-step-text">
+            <h4>Device Detection</h4>
+            <p>Automatically discover Cisco, Juniper, Palo Alto, or FortiOS.</p>
+          </div>
+        </div>
+        <div class="process-step-item" data-step="2">
+          <div class="step-badge-num">3</div>
+          <div class="process-step-text">
+            <h4>AI Parsing</h4>
+            <p>Decompile configuration files into structured JSON keys.</p>
+          </div>
+        </div>
+        <div class="process-step-item" data-step="3">
+          <div class="step-badge-num">4</div>
+          <div class="process-step-text">
+            <h4>Golden Template Comparison</h4>
+            <p>Audit parsed values against core baseline architectures.</p>
+          </div>
+        </div>
+        <div class="process-step-item" data-step="4">
+          <div class="step-badge-num">5</div>
+          <div class="process-step-text">
+            <h4>Compliance Validation</h4>
+            <p>Run test validations matching CIS Benchmarks, SOC2, & PCI-DSS.</p>
+          </div>
+        </div>
+        <div class="process-step-item" data-step="5">
+          <div class="step-badge-num">6</div>
+          <div class="process-step-text">
+            <h4>Risk Detection</h4>
+            <p>Flag plaintext community keys, open lines, and design loops.</p>
+          </div>
+        </div>
+        <div class="process-step-item" data-step="6">
+          <div class="step-badge-num">7</div>
+          <div class="process-step-text">
+            <h4>Generate PDF Report</h4>
+            <p>Synthesize detailed compliance logs and severe vulnerability indexes.</p>
+          </div>
+        </div>
+        <div class="process-step-item" data-step="7">
+          <div class="step-badge-num">8</div>
+          <div class="process-step-text">
+            <h4>Download & Alerts</h4>
+            <p>Retrieve secure files while bot alerts route to Telegram.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Interactive Process Engine Simulator -->
+      <div class="process-simulator-screen">
+        <!-- Panel 1: Upload Config -->
+        <div class="simulator-panel active" id="sim-panel-0">
+          <div class="panel-icon-container">
+            <div class="pulsing-border"></div>
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+          </div>
+          <div>
+            <h3>Configuration Stream Ingestion</h3>
+            <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1rem; max-width: 400px; margin: 0 auto 1rem;">Simulating secure config transfer to compliance parser engine...</p>
+            <div class="uploader-bar-bg" style="margin: 0 auto;"><div class="uploader-bar-fill"></div></div>
+          </div>
+        </div>
+
+        <!-- Panel 2: Device Detection -->
+        <div class="simulator-panel" id="sim-panel-1">
+          <div class="panel-icon-container">
+            <div class="pulsing-border"></div>
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+          </div>
+          <div>
+            <h3>Auto-Vendor Discovery</h3>
+            <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1rem; max-width: 400px; margin: 0 auto 1rem;">Searching syntax signatures for device family identification...</p>
+            <div class="device-badge-grid" style="margin: 0 auto;">
+              <div class="device-badge-item">Cisco IOS-XE</div>
+              <div class="device-badge-item detected">FortiOS (Fortinet)</div>
+              <div class="device-badge-item">Palo Alto PAN-OS</div>
+              <div class="device-badge-item">Juniper Junos</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 3: AI Parsing -->
+        <div class="simulator-panel" id="sim-panel-2">
+          <div class="panel-icon-container">
+            <div class="pulsing-border"></div>
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22V4c0-.5.2-1 .6-1.4C5 2.2 5.5 2 6 2h8l6 6v14c0 .5-.2 1-.6 1.4-.4.4-.9.6-1.4.6H6c-.5 0-1-.2-1.4-.6-.4-.4-.6-.9-.6-1.4z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+          </div>
+          <div style="width: 100%;">
+            <h3>JSON Parsing Extraction</h3>
+            <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1rem; max-width: 400px; margin: 0 auto 1rem;">Mapping flat config files into standardized compliance objects...</p>
+            <div class="diff-window-mock" style="margin:0 auto;">
+              <div class="diff-header-bar">extract_variables.json</div>
+              <div style="padding: 10px; font-size: 0.7rem; color: var(--accent-blue); text-align: left; line-height: 1.35; font-family: monospace;">
+                <span style="color:#c084fc;">{</span><br>
+                &nbsp;&nbsp;<span style="color:#8892b0;">"hostname":</span> "Netkode-Access-SW01",<br>
+                &nbsp;&nbsp;<span style="color:#8892b0;">"unencrypted_snmp":</span> <span style="color:#ff3366;">true</span>,<br>
+                &nbsp;&nbsp;<span style="color:#8892b0;">"interfaces":</span> <span style="color:#c084fc;">[</span>"GigabitEthernet1/0/1", "Vlan10"<span style="color:#c084fc;">]</span>,<br>
+                &nbsp;&nbsp;<span style="color:#8892b0;">"tacacs_servers":</span> <span style="color:#00e676;">["10.2.4.25"]</span><br>
+                <span style="color:#c084fc;">}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 4: Golden Template Comparison -->
+        <div class="simulator-panel" id="sim-panel-3">
+          <div class="panel-icon-container">
+            <div class="pulsing-border"></div>
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22V4c0-.5.2-1 .6-1.4C5 2.2 5.5 2 6 2h8l6 6v14c0 .5-.2 1-.6 1.4-.4.4-.9.6-1.4.6H6c-.5 0-1-.2-1.4-.6-.4-.4-.6-.9-.6-1.4z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+          </div>
+          <div style="width:100%;">
+            <h3>Golden Template Configuration Audit</h3>
+            <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1rem; max-width: 400px; margin: 0 auto 1rem;">Finding anomalies compared to standard baseline configurations...</p>
+            <div class="diff-window-mock" style="margin: 0 auto;">
+              <div class="diff-header-bar">CONFIG DIFF ANALYSIS</div>
+              <div class="diff-line removed" style="font-family: monospace;">- snmp-server community NetkodeGroup2026 RO</div>
+              <div class="diff-line added" style="font-family: monospace;">+ snmp-server community public RW (Alert: Default public community)</div>
+              <div class="diff-line" style="font-family: monospace;">  no ip http server</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 5: Compliance Validation -->
+        <div class="simulator-panel" id="sim-panel-4">
+          <div class="panel-icon-container">
+            <div class="pulsing-border"></div>
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div>
+            <h3>Policy Compliance Audit Check</h3>
+            <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1rem; max-width: 400px; margin: 0 auto 1rem;">Executing CIS benchmarks, SOC2, PCI-DSS rules...</p>
+            <div class="compliance-checklist" style="margin: 0 auto;">
+              <div class="checklist-item success">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00e676" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>CIS Sec 1.1 (AAA Enablement): PASS</span>
+              </div>
+              <div class="checklist-item" style="color:var(--accent-red);">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ff3366" stroke-width="3"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                <span>CIS Sec 2.4 (Plaintext SNMP Community): FAIL</span>
+              </div>
+              <div class="checklist-item success">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#00e676" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>PCI-DSS Req 2.2.4 (Services & Protocols): PASS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 6: Risk Detection -->
+        <div class="simulator-panel" id="sim-panel-5">
+          <div class="radar-sweep-scanner" style="margin: 0 auto;">
+            <div class="radar-dot" style="top: 35px; left: 75px;"></div>
+            <div class="radar-dot" style="top: 85px; left: 45px; animation-delay: 0.5s;"></div>
+          </div>
+          <div>
+            <h3>Severity-Based Risk Detection</h3>
+            <p style="font-size:0.85rem; color:var(--text-muted); max-width: 400px; margin: 0 auto;">Warning: 2 High-Severity Vulnerabilities found in configuration logic lines.</p>
+          </div>
+        </div>
+
+        <!-- Panel 7: Generate PDF Report -->
+        <div class="simulator-panel" id="sim-panel-6">
+          <div class="panel-icon-container">
+            <div class="pulsing-border"></div>
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          </div>
+          <div>
+            <h3>Compiling Compliance Dashboard Reports</h3>
+            <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1rem; max-width: 400px; margin: 0 auto 1rem;">Bundling network audits into secure executive PDF files...</p>
+            <div class="uploader-bar-bg" style="margin: 0 auto;"><div class="uploader-bar-fill" style="background:var(--gradient-secondary);"></div></div>
+          </div>
+        </div>
+
+        <!-- Panel 8: Download & Alerts -->
+        <div class="simulator-panel" id="sim-panel-7">
+          <div class="mobile-mock-frame" style="margin: 0 auto;">
+            <div class="mobile-msg-bubble" style="font-family: monospace;">
+              <strong>🔐 NETKODE NOTIFY</strong>
+              Audit Complete for SW-01.<br>
+              Score: 94.2% [PASS]<br>
+              Warnings: 2 (SNMP public)<br>
+              <span style="text-decoration:underline; font-weight:700; color:var(--accent-blue);">Download Report PDF</span>
+            </div>
+          </div>
+          <div style="margin-top: 1rem;">
+            <h3>Alert & Notification Delivery</h3>
+            <p style="font-size:0.85rem; color:var(--text-muted); max-width: 400px; margin: 0 auto;">Push notification sent to operator's Telegram Bot device.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Enterprise Features -->
+  <section id="features" class="section-container" style="background: rgba(255,255,255,0.01); border-radius: 40px;">
+    <div class="section-header">
+      <span class="section-badge">Platform Capability</span>
+      <h2 class="section-title">Built for Enterprise Infrastructure</h2>
+      <p class="section-subtitle">Scalable, secure, and compatible with cloud-native hybrid networks.</p>
+    </div>
+
+    <div class="grid-3col">
+      <div class="cyber-card">
+        <div class="card-icon"><i data-lucide="activity"></i></div>
+        <h3>Real Time Analysis</h3>
+        <p>Get instant auditing results with configuration analysis finishing in less than 3 seconds.</p>
+      </div>
+      <div class="cyber-card">
+        <div class="card-icon"><i data-lucide="cpu"></i></div>
+        <h3>AI Auditing Engine</h3>
+        <p>Uses natural language parsing algorithms to audit complex Cisco and Juniper configuration syntax rules.</p>
+      </div>
+      <div class="cyber-card">
+        <div class="card-icon"><i data-lucide="history"></i></div>
+        <h3>Configuration Backup</h3>
+        <p>Save historical configurations to perform drift tracking and reverse changes quickly.</p>
+      </div>
+      <div class="cyber-card">
+        <div class="card-icon"><i data-lucide="gauge"></i></div>
+        <h3>Risk Scoring</h3>
+        <p>Dynamic health ratings from 0 to 100 calculated for every device, sorting issues by critical priority.</p>
+      </div>
+      <div class="cyber-card">
+        <div class="card-icon"><i data-lucide="file-text"></i></div>
+        <h3>Compliance Reports</h3>
+        <p>Export formal documentation ready to submit for external security and financial audit reviews.</p>
+      </div>
+      <div class="cyber-card">
+        <div class="card-icon"><i data-lucide="server"></i></div>
+        <h3>Device Inventory</h3>
+        <p>Track device serials, firmware versions, active routing protocols, and compliance history in one log.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Supported Vendors (Carousel) -->
+  <section id="vendors" class="section-container" style="padding-left: 0; padding-right: 0;">
+    <div class="section-header" style="padding: 0 2.5rem;">
+      <span class="section-badge">Integrations</span>
+      <h2 class="section-title">Supported Hardware Vendors</h2>
+      <p class="section-subtitle">Direct configuration scanning support for primary network hardware models.</p>
+    </div>
+
+    <div class="marquee-container">
+      <div class="marquee-content">
+        <div class="device-logo-item">
+          <i data-lucide="network"></i><span class="device-logo-name">Cisco Systems</span>
+        </div>
+        <div class="device-logo-item">
+          <i data-lucide="git-commit"></i><span class="device-logo-name">Juniper Networks</span>
+        </div>
+        <div class="device-logo-item">
+          <i data-lucide="shield"></i><span class="device-logo-name">Palo Alto Networks</span>
+        </div>
+        <div class="device-logo-item">
+          <i data-lucide="flame"></i><span class="device-logo-name">Fortinet</span>
+        </div>
+        <div class="device-logo-item">
+          <i data-lucide="wifi"></i><span class="device-logo-name">Aruba Networks</span>
+        </div>
+        <div class="device-logo-item">
+          <i data-lucide="server"></i><span class="device-logo-name">Dell Networking</span>
+        </div>
+        <div class="device-logo-item">
+          <i data-lucide="hard-drive"></i><span class="device-logo-name">HPE Aruba</span>
+        </div>
+        <div class="device-logo-item">
+          <i data-lucide="cloud"></i><span class="device-logo-name">AWS Cloud</span>
+        </div>
+        <div class="device-logo-item">
+          <i data-lucide="cpu"></i><span class="device-logo-name">Azure VNet</span>
+        </div>
+        <div class="device-logo-item">
+          <i data-lucide="layers"></i><span class="device-logo-name">VMware NSX</span>
+        </div>
+        <!-- Duplicate elements for infinite scroll loop -->
+        <div class="device-logo-item">
+          <i data-lucide="network"></i><span class="device-logo-name">Cisco Systems</span>
+        </div>
+        <div class="device-logo-item">
+          <i data-lucide="git-commit"></i><span class="device-logo-name">Juniper Networks</span>
+        </div>
+        <div class="device-logo-item">
+          <i data-lucide="shield"></i><span class="device-logo-name">Palo Alto Networks</span>
+        </div>
+        <div class="device-logo-item">
+          <i data-lucide="flame"></i><span class="device-logo-name">Fortinet</span>
+        </div>
+        <div class="device-logo-item">
+          <i data-lucide="wifi"></i><span class="device-logo-name">Aruba Networks</span>
+        </div>
+        <div class="device-logo-item">
+          <i data-lucide="server"></i><span class="device-logo-name">Dell Networking</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. Dashboard Preview Mockup -->
+  <section id="preview" class="section-container">
+    <div class="section-header">
+      <span class="section-badge">Client Portal Mockup</span>
+      <h2 class="section-title">Network Audit Operations Dashboard</h2>
+      <p class="section-subtitle">Take a look at the futuristic Operations Command interface accessible after verification.</p>
+    </div>
+
+    <div class="glass-container" style="background: rgba(8,13,22,0.85); padding: 1.5rem; border-color: rgba(0, 229, 255, 0.2); box-shadow: var(--box-shadow-glow);">
+      <!-- Simulated Dashboard Header -->
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(255,255,255,0.05); padding-bottom:1rem; margin-bottom:1.5rem;">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span style="width:10px; height:10px; border-radius:50%; background:var(--accent-green); animation: pulse 1.5s infinite;"></span>
+          <span style="font-weight:700; font-size:0.9rem; text-transform:uppercase; letter-spacing:1px; color:#fff;">SYSTEM STATUS: SECURE</span>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <span style="font-size:0.75rem; background:rgba(255,255,255,0.03); padding:4px 10px; border-radius:10px; color:var(--text-muted);">Node: NOC-CORE-SW-01</span>
+          <span style="font-size:0.75rem; background:rgba(0, 229, 255, 0.1); padding:4px 10px; border-radius:10px; color:var(--accent-blue);">BGP: Active</span>
+        </div>
+      </div>
+      
+      <!-- Simulated Dashboard Grids -->
+      <div class="grid-3col">
+        <div class="cyber-card" style="padding: 1.25rem; background: rgba(3,5,8,0.5);">
+          <span style="font-size:0.75rem; text-transform:uppercase; color:var(--text-muted); display:block; margin-bottom:8px;">Config Compliance</span>
+          <div style="display:flex; justify-content:space-between; align-items:flex-end;">
+            <span style="font-size:1.75rem; font-weight:800; color:#fff;">94.2%</span>
+            <span style="font-size:0.75rem; color:var(--accent-green); font-weight:600;">+1.4% this week</span>
+          </div>
+          <!-- Tiny SVG Sparkline -->
+          <svg viewBox="0 0 100 20" style="width:100%; height:30px; margin-top:10px; stroke: var(--accent-green); stroke-width: 2; fill: none;">
+            <path d="M0,15 L20,12 L40,18 L60,8 L80,10 L100,2"></path>
+          </svg>
+        </div>
+        <div class="cyber-card" style="padding: 1.25rem; background: rgba(3,5,8,0.5);">
+          <span style="font-size:0.75rem; text-transform:uppercase; color:var(--text-muted); display:block; margin-bottom:8px;">Device Health Rating</span>
+          <div style="display:flex; justify-content:space-between; align-items:flex-end;">
+            <span style="font-size:1.75rem; font-weight:800; color:#fff;">98 / 100</span>
+            <span style="font-size:0.75rem; color:var(--accent-purple); font-weight:600;">Optimal</span>
+          </div>
+          <!-- Tiny SVG Sparkline -->
+          <svg viewBox="0 0 100 20" style="width:100%; height:30px; margin-top:10px; stroke: var(--accent-purple); stroke-width: 2; fill: none;">
+            <path d="M0,10 L20,14 L40,6 L60,12 L80,2 L100,5"></path>
+          </svg>
+        </div>
+        <div class="cyber-card" style="padding: 1.25rem; background: rgba(3,5,8,0.5);">
+          <span style="font-size:0.75rem; text-transform:uppercase; color:var(--text-muted); display:block; margin-bottom:8px;">Audit Violations Log</span>
+          <div style="display:flex; justify-content:space-between; align-items:flex-end;">
+            <span style="font-size:1.75rem; font-weight:800; color:#fff;">2 Warn / 0 Crit</span>
+            <span style="font-size:0.75rem; color:var(--accent-blue); font-weight:600;">No blocking logs</span>
+          </div>
+          <!-- Tiny SVG Sparkline -->
+          <svg viewBox="0 0 100 20" style="width:100%; height:30px; margin-top:10px; stroke: var(--accent-blue); stroke-width: 2; fill: none;">
+            <path d="M0,2 L20,5 L40,2 L60,8 L80,15 L100,18"></path>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. Testimonials Section -->
+  <section class="section-container">
+    <div class="section-header">
+      <span class="section-badge">Client Reviews</span>
+      <h2 class="section-title">What Security Auditors Say</h2>
+      <p class="section-subtitle">Read how global networking engineers utilize Netkode Audits to enforce CIS Compliance.</p>
+    </div>
+
+    <div class="testimonial-carousel-container">
+      <div class="testimonial-track" id="testimonial-track">
+        <div class="testimonial-slide">
+          <div class="testimonial-card">
+            <svg class="client-photo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="padding:10px; background:rgba(0,229,255,0.06);">
+              <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/>
+            </svg>
+            <p style="font-size: 1.15rem; font-style: italic; color: #fff; margin-bottom: 2rem;">
+              "Netkode Audits completely automated our compliance review process. We analyzed Cisco switch configurations across 45 branches in seconds, finding 3 critical interface mismatches that manual audits missed completely."
+            </p>
+            <h4 style="color: white; font-weight: 700;">Sarah Jenkins</h4>
+            <span style="color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase;">Lead Security Architect, Global Transit Corp</span>
+          </div>
+        </div>
+        <div class="testimonial-slide">
+          <div class="testimonial-card">
+            <svg class="client-photo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="padding:10px; background:rgba(192,132,252,0.06);">
+              <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/>
+            </svg>
+            <p style="font-size: 1.15rem; font-style: italic; color: #fff; margin-bottom: 2rem;">
+              "The golden template analyzer is outstanding. We parsed firewall rulesets across our hybrid Fortinet-Cisco hardware infrastructure and successfully validated PCI-DSS compliance templates on every device."
+            </p>
+            <h4 style="color: white; font-weight: 700;">Marcus Vance</h4>
+            <span style="color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase;">Senior Infrastructure Engineer, Apex Financials</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="testimonial-nav">
+        <button class="testimonial-btn" id="btn-prev-testimonial">
+          <i data-lucide="chevron-left" style="width: 20px; height: 20px;"></i>
+        </button>
+        <button class="testimonial-btn" id="btn-next-testimonial">
+          <i data-lucide="chevron-right" style="width: 20px; height: 20px;"></i>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. Trusted By Grid -->
+  <section class="section-container" style="padding-top: 2rem; padding-bottom: 2rem;">
+    <div style="text-align: center; margin-bottom: 2.5rem;">
+      <span style="font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted); letter-spacing: 2px;">TRUSTED BY INDUSTRY LEADERS</span>
+    </div>
+    <div class="grid-4col" style="opacity: 0.65; text-align: center;">
+      <div style="font-weight:800; font-size:1.25rem; color:#fff; letter-spacing:1px; filter:grayscale(100%);">APEX NETWORKS</div>
+      <div style="font-weight:800; font-size:1.25rem; color:#fff; letter-spacing:1px; filter:grayscale(100%);">CYBER DEFENSE CORP</div>
+      <div style="font-weight:800; font-size:1.25rem; color:#fff; letter-spacing:1px; filter:grayscale(100%);">NOC SYSTEMS</div>
+      <div style="font-weight:800; font-size:1.25rem; color:#fff; letter-spacing:1px; filter:grayscale(100%);">TRANSIT CLOUD</div>
+    </div>
+  </section>
+
+  <!-- 13. Call To Action (Pricing / Trigger) -->
+  <section id="cta" class="section-container">
+    <div class="cta-banner" style="display: flex; flex-direction: column; align-items: center; gap: 1.5rem;">
+      <h2 style="font-size: 3rem; font-weight: 800; color: #fff; line-height: 1.1; letter-spacing: -1.5px; max-width: 800px;">
+        Start Auditing Your Enterprise Network Infrastructure Today
+      </h2>
+      <p style="color: var(--text-muted); font-size: 1.15rem; max-width: 600px;">
+        Verify configurations, enforce security baselines, and receive secure OTP verification logs instantly.
+      </p>
+      <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+        <button id="btn-cta-getstarted" class="btn-primary" style="margin: 0;">
+          <span>Get Started</span>
+        </button>
+        <button class="btn-secondary" id="btn-cta-demo">
+          <span>Book Demo</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14. Footer -->
+  <footer id="footer" class="cyber-footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a href="#" class="nav-logo" style="margin-bottom: 1.5rem;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><path d="M2 12h20"/>
+          </svg>
+          <span>Netkode</span>
+        </a>
+        <p style="color: var(--text-muted); font-size: 0.85rem; line-height: 1.6;">
+          Cinematic automated network compliance, security audits, and configuration analysis. Built to defend modern enterprise infrastructure.
+        </p>
+      </div>
+      <div class="footer-col">
+        <h4>Products</h4>
+        <ul>
+          <li><a href="#solutions">Audit Engine</a></li>
+          <li><a href="#about">Golden Templates</a></li>
+          <li><a href="#features">Compliance API</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Solutions</h4>
+        <ul>
+          <li><a href="#solutions">Cisco Systems Audit</a></li>
+          <li><a href="#solutions">Firewall Compliance</a></li>
+          <li><a href="#solutions">Switch Config Drift</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#">Support Docs</a></li>
+          <li><a href="#" class="bot-label">Telegram Channel</a></li>
+          <li><a href="#">Support NOC</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Netkode Audits. All rights reserved.</span>
+      <div style="display: flex; gap: 1.5rem;">
+        <a href="#" style="color: var(--text-muted); text-decoration: none;">Privacy Policy</a>
+        <a href="#" style="color: var(--text-muted); text-decoration: none;">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Login Modal Overlay -->
+  <div id="login-modal" class="login-modal-overlay">
+    <div class="login-modal-content">
+      <button id="btn-close-modal" class="btn-close-modal" aria-label="Close modal">
+        <i data-lucide="x"></i>
+      </button>
+      
+      <!-- Main Login Card (preserved exact original markup structure for compatibility) -->
+      <main class="glass-container" id="login-container" style="margin: 0; width: 100%; box-shadow: none;">
+        
+        <!-- Brand Info -->
+        <header class="brand-header" style="text-align: center; margin-bottom: 1.5rem;">
+          <div class="brand-icon" style="margin: 0 auto 1rem; width: 50px; height: 50px; background: rgba(0, 229, 255, 0.08); border-radius: 12px; display: flex; justify-content: center; align-items: center; color: var(--accent-blue);">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.02-1.96 1.25-5.54 3.69-.52.36-1 .54-1.43.53-.47-.01-1.37-.26-2.04-.48-.82-.27-1.47-.42-1.42-.88.03-.24.37-.49 1.02-.75 4.01-1.74 6.69-2.89 8.04-3.45 3.83-1.6 4.62-1.88 5.14-1.89.11 0 .37.03.54.17.14.12.18.28.2.45-.02.07-.01.21-.03.36z"/>
+            </svg>
+          </div>
+          <h1 class="brand-title" style="font-size: 1.5rem; font-weight: 800; color: #fff;">Network OTP Login</h1>
+          <p class="brand-subtitle" style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">Enter your registered mobile number below to request an OTP code via Telegram</p>
+        </header>
+
+        <!-- STEP A: REQUEST OTP -->
+        <div id="step-request" class="step-view active">
+          <form id="request-form">
+            <div class="form-group" style="margin-bottom: 1.25rem;">
+              <label class="form-label" for="mobile-number" style="display: block; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 6px; font-weight: 600;">Mobile Number</label>
+              <div class="input-wrapper" style="position: relative;">
+                <input 
+                  type="tel" 
+                  id="mobile-number" 
+                  class="form-input" 
+                  placeholder="e.g. 9390639470" 
+                  maxlength="15" 
+                  required 
+                  autocomplete="tel"
+                  style="width: 100%; padding: 0.8rem 1rem 0.8rem 2.75rem; background: rgba(0,0,0,0.3); border: 1px solid var(--glass-border); border-radius: 12px; color: #fff; font-size: 0.95rem;"
+                >
+                <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--text-muted);">
+                  <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/>
+                </svg>
+              </div>
+            </div>
+
+            <button type="submit" id="btn-send-otp" class="btn-primary" style="width: 100%; justify-content: center; margin-bottom: 1rem;">
+              <span>Send OTP Code</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </button>
+          </form>
+
+          <!-- Connection Information / Bot link -->
+          <div class="telegram-info-card" style="display: flex; gap: 10px; background: rgba(0, 229, 255, 0.04); border: 1px solid rgba(0, 229, 255, 0.15); padding: 1rem; border-radius: 12px; font-size: 0.8rem; color: var(--text-muted); line-height: 1.5;">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" style="color: var(--accent-blue); flex-shrink: 0;">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+            </svg>
+            <div>
+              <span>Not registered yet? Find us on Telegram:</span><br>
+              <a href="#" id="bot-link" target="_blank" rel="noopener" style="color: var(--accent-blue); font-weight: 700; text-decoration: none;">@NetworkOtpLogin_bot</a>
+              <span>and send <b>/start</b> to begin registration.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP B: VERIFY OTP -->
+        <div id="step-verify" class="step-view" style="display: none;">
+          <div style="text-align: center; margin-bottom: 1.25rem;">
+            <p style="font-size: 0.85rem; color: var(--text-muted);">
+              We sent a 6-digit OTP code to the Telegram account linked with mobile <b id="target-mobile" style="color: #ffffff;"></b>.
+            </p>
+          </div>
+
+          <form id="verify-form">
+            <div class="form-group" style="margin-bottom: 1.25rem;">
+              <label class="form-label" style="text-align: center; display: block; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px; font-weight: 600;">Enter Verification Code</label>
+              <div class="otp-container" id="otp-inputs" style="display: flex; gap: 8px; justify-content: center; margin-bottom: 1.5rem;">
+                <input type="text" maxlength="1" class="otp-box" pattern="[0-9]" inputmode="numeric" required style="width: 42px; height: 48px; text-align: center; font-size: 1.25rem; font-weight: 800; background: rgba(0,0,0,0.3); border: 1px solid var(--glass-border); border-radius: 8px; color: #fff;">
+                <input type="text" maxlength="1" class="otp-box" pattern="[0-9]" inputmode="numeric" required style="width: 42px; height: 48px; text-align: center; font-size: 1.25rem; font-weight: 800; background: rgba(0,0,0,0.3); border: 1px solid var(--glass-border); border-radius: 8px; color: #fff;">
+                <input type="text" maxlength="1" class="otp-box" pattern="[0-9]" inputmode="numeric" required style="width: 42px; height: 48px; text-align: center; font-size: 1.25rem; font-weight: 800; background: rgba(0,0,0,0.3); border: 1px solid var(--glass-border); border-radius: 8px; color: #fff;">
+                <input type="text" maxlength="1" class="otp-box" pattern="[0-9]" inputmode="numeric" required style="width: 42px; height: 48px; text-align: center; font-size: 1.25rem; font-weight: 800; background: rgba(0,0,0,0.3); border: 1px solid var(--glass-border); border-radius: 8px; color: #fff;">
+                <input type="text" maxlength="1" class="otp-box" pattern="[0-9]" inputmode="numeric" required style="width: 42px; height: 48px; text-align: center; font-size: 1.25rem; font-weight: 800; background: rgba(0,0,0,0.3); border: 1px solid var(--glass-border); border-radius: 8px; color: #fff;">
+                <input type="text" maxlength="1" class="otp-box" pattern="[0-9]" inputmode="numeric" required style="width: 42px; height: 48px; text-align: center; font-size: 1.25rem; font-weight: 800; background: rgba(0,0,0,0.3); border: 1px solid var(--glass-border); border-radius: 8px; color: #fff;">
+              </div>
+            </div>
+
+            <button type="submit" id="btn-verify-otp" class="btn-primary" style="width: 100%; justify-content: center; margin-bottom: 1rem;">
+              <span>Verify Secure OTP</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M20 6L9 17l-5-5"/>
+              </svg>
+            </button>
+          </form>
+
+          <!-- Expire counter & Action to request new OTP -->
+          <div class="otp-footer" style="display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; color: var(--text-muted);">
+            <span>Resend in: <b id="countdown" class="timer-badge" style="color: var(--accent-purple);">05:00</b></span>
+            <button type="button" id="btn-resend-otp" class="btn-link" disabled style="background: none; border: none; color: var(--accent-blue); font-weight: 600; cursor: pointer;">Resend OTP</button>
+          </div>
+
+          <div style="text-align: center; margin-top: 1.5rem;">
+            <button type="button" class="btn-link" id="btn-back-to-mobile" style="background: none; border: none; color: var(--text-muted); font-size: 0.85rem; cursor: pointer;">
+              ← Change Mobile Number
+            </button>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- CDNs for animations & 3D models -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Login Logic -->
+  <script src="app.js"></script>
+
+  <!-- Homepage Render Controllers -->
+  <script>
+    lucide.createIcons();
+
+    // ============================================================
+    // THEME MATERIALS & REGISTRY DEFINITIONS
+    // ============================================================
+    const themeUpdatables = [];
+    const updateThemeMaterials = (isLight) => {
+      themeUpdatables.forEach(item => {
+        if (item.type === 'points') {
+          item.mat.color.setHex(isLight ? item.lightColor : item.darkColor);
+          if (item.darkOpacity !== undefined && item.lightOpacity !== undefined) {
+            item.mat.opacity = isLight ? item.lightOpacity : item.darkOpacity;
+          }
+        } else if (item.type === 'mesh') {
+          if (item.lightColor && item.darkColor) {
+            item.mat.color.setHex(isLight ? item.lightColor : item.darkColor);
+          }
+          if (item.lightEmissive && item.darkEmissive) {
+            item.mat.emissive.setHex(isLight ? item.lightEmissive : item.darkEmissive);
+          }
+        } else if (item.type === 'line') {
+          item.mat.color.setHex(isLight ? item.lightColor : item.darkColor);
+          if (item.darkOpacity !== undefined && item.lightOpacity !== undefined) {
+            item.mat.opacity = isLight ? item.lightOpacity : item.darkOpacity;
+          }
+        }
+      });
+    };
+
+    const handleThemeToggle = () => {
+      const btn = document.getElementById('theme-toggle');
+      if (!btn) return;
+      
+      const sunIcon = btn.querySelector('.sun-icon');
+      const moonIcon = btn.querySelector('.moon-icon');
+      
+      const setTheme = (theme) => {
+        if (theme === 'light') {
+          document.body.classList.add('light-mode');
+          if (sunIcon) sunIcon.style.display = 'none';
+          if (moonIcon) moonIcon.style.display = 'block';
+          updateThemeMaterials(true);
+        } else {
+          document.body.classList.remove('light-mode');
+          if (sunIcon) sunIcon.style.display = 'block';
+          if (moonIcon) moonIcon.style.display = 'none';
+          updateThemeMaterials(false);
+        }
+        localStorage.setItem('theme', theme);
+      };
+      
+      btn.addEventListener('click', () => {
+        const currentTheme = document.body.classList.contains('light-mode') ? 'dark' : 'light';
+        setTheme(currentTheme);
+      });
+      
+      const savedTheme = localStorage.getItem('theme') || 'dark';
+      setTheme(savedTheme);
+      
+      setTimeout(() => {
+        setTheme(localStorage.getItem('theme') || 'dark');
+      }, 100);
+    };
+
+    // ============================================================
+    // LIVE PROCESS SIMULATOR INTERACTIVE LOGIC
+    // ============================================================
+    const initProcessSimulator = () => {
+      const steps = document.querySelectorAll('.process-step-item');
+      const panels = document.querySelectorAll('.simulator-panel');
+      if (steps.length === 0) return;
+      
+      let activeIndex = 0;
+      let rotationInterval = null;
+      
+      const showStep = (index) => {
+        steps.forEach((s, idx) => {
+          if (idx === index) {
+            s.classList.add('active');
+          } else {
+            s.classList.remove('active');
+          }
+        });
+        
+        panels.forEach((p, idx) => {
+          if (idx === index) {
+            p.classList.add('active');
+          } else {
+            p.classList.remove('active');
+          }
+        });
+        
+        activeIndex = index;
+      };
+      
+      steps.forEach((step, index) => {
+        step.addEventListener('click', () => {
+          showStep(index);
+          clearInterval(rotationInterval);
+          startAutoRotation();
+        });
+      });
+      
+      const startAutoRotation = () => {
+        rotationInterval = setInterval(() => {
+          let nextIndex = (activeIndex + 1) % steps.length;
+          showStep(nextIndex);
+        }, 5000);
+      };
+      
+      showStep(0);
+      startAutoRotation();
+    };
+
+    // ============================================================
+    // OPERATOR SESSION ROUTING INTEGRATION
+    // ============================================================
+    const handleOperatorSession = () => {
+      const loggedInUser = localStorage.getItem('loggedInUser');
+      if (!loggedInUser) return;
+      
+      try {
+        const user = JSON.parse(loggedInUser);
+        if (user && user.mobile) {
+          const btnSignin = document.getElementById('btn-signin');
+          if (btnSignin) {
+            btnSignin.innerHTML = `<i data-lucide="shield-check" style="width: 16px; height: 16px;"></i><span>Go to Dashboard</span>`;
+            const cloned = btnSignin.cloneNode(true);
+            btnSignin.parentNode.replaceChild(cloned, btnSignin);
+            cloned.addEventListener('click', () => {
+              window.location.href = 'dashboard.html';
+            });
+          }
+          
+          const btnStartAudit = document.getElementById('btn-start-audit');
+          if (btnStartAudit) {
+            btnStartAudit.innerHTML = `<span>Go to Dashboard</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>`;
+            const clonedStart = btnStartAudit.cloneNode(true);
+            btnStartAudit.parentNode.replaceChild(clonedStart, btnStartAudit);
+            clonedStart.addEventListener('click', () => {
+              window.location.href = 'dashboard.html';
+            });
+          }
+          
+          const btnCtaGetStarted = document.getElementById('btn-cta-getstarted');
+          if (btnCtaGetStarted) {
+            btnCtaGetStarted.innerHTML = `<span>Go to Dashboard</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>`;
+            const clonedCta = btnCtaGetStarted.cloneNode(true);
+            btnCtaGetStarted.parentNode.replaceChild(clonedCta, btnCtaGetStarted);
+            clonedCta.addEventListener('click', () => {
+              window.location.href = 'dashboard.html';
+            });
+          }
+        }
+      } catch (err) {
+        console.warn('Failed to parse loggedInUser', err);
+      }
+    };
+
+    // 1. Transparent Header shrink behavior
+    const header = document.getElementById('nav-header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 40) {
+        header.classList.add('shrink');
+      } else {
+        header.classList.remove('shrink');
+      }
+    });
+
+    // Modal behavior toggling
+    const loginModal = document.getElementById('login-modal');
+    const btnSignIn = document.getElementById('btn-signin');
+    const btnStartAudit = document.getElementById('btn-start-audit');
+    const btnCtaGetStarted = document.getElementById('btn-cta-getstarted');
+    const btnCloseModal = document.getElementById('btn-close-modal');
+
+    const showModal = () => {
+      if (localStorage.getItem('loggedInUser')) {
+        window.location.href = 'dashboard.html';
+        return;
+      }
+      loginModal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+      setTimeout(() => {
+        const input = document.getElementById('mobile-number');
+        if (input) input.focus();
+      }, 500);
+    };
+
+    const hideModal = () => {
+      loginModal.classList.remove('active');
+      document.body.style.overflow = 'auto';
+    };
+
+    if (btnSignIn) btnSignIn.addEventListener('click', showModal);
+    if (btnStartAudit) btnStartAudit.addEventListener('click', showModal);
+    if (btnCtaGetStarted) btnCtaGetStarted.addEventListener('click', showModal);
+    if (btnCloseModal) btnCloseModal.addEventListener('click', hideModal);
+
+    loginModal.addEventListener('click', (e) => {
+      if (e.target === loginModal) hideModal();
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && loginModal.classList.contains('active')) {
+        hideModal();
+      }
+    });
+
+    // 2. Testimonial carousel logic
+    const track = document.getElementById('testimonial-track');
+    const btnPrev = document.getElementById('btn-prev-testimonial');
+    const btnNext = document.getElementById('btn-next-testimonial');
+    let currentIndex = 0;
+
+    const updateCarousel = () => {
+      if (!track) return;
+      track.style.transform = `translateX(-${currentIndex * 100}%)`;
+    };
+
+    if (btnNext) {
+      btnNext.addEventListener('click', () => {
+        currentIndex = (currentIndex + 1) % 2;
+        updateCarousel();
+      });
+    }
+    if (btnPrev) {
+      btnPrev.addEventListener('click', () => {
+        currentIndex = (currentIndex - 1 + 2) % 2;
+        updateCarousel();
+      });
+    }
+
+    // 3. GSAP Reveals & counters
+    gsap.registerPlugin(ScrollTrigger);
+
+    gsap.utils.toArray('.section-container').forEach(sec => {
+      gsap.from(sec.querySelectorAll('.cyber-card, .process-step, .section-header, .stat-counter-card'), {
+        y: 50,
+        opacity: 0,
+        duration: 0.8,
+        stagger: 0.15,
+        scrollTrigger: {
+          trigger: sec,
+          start: 'top 80%',
+          toggleActions: 'play none none none'
+        }
+      });
+    });
+
+    // Counting metrics
+    gsap.utils.toArray('.stat-counter-num').forEach(c => {
+      const target = parseFloat(c.getAttribute('data-target'));
+      const isPercent = c.getAttribute('data-unit') === '%';
+      const isPlus = c.getAttribute('data-plus') === 'true';
+      const obj = { value: 0 };
+      
+      gsap.to(obj, {
+        value: target,
+        duration: 2.5,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: c,
+          start: 'top 85%'
+        },
+        onUpdate: () => {
+          let formatted = obj.value.toFixed(0);
+          if (target % 1 !== 0) formatted = obj.value.toFixed(2);
+          c.innerText = formatted + (isPercent ? '%' : '') + (isPlus ? '+' : '');
+        }
+      });
+    });
+
+    // Vanilla tilt hover effects
+    VanillaTilt.init(document.querySelectorAll(".cyber-card, .device-logo-item"), {
+      max: 12,
+      speed: 400,
+      glare: true,
+      "max-glare": 0.08
+    });
+
+    // ============================================================
+    // THREE.JS CORE 1: GLOBAL STARFIELD BACKGROUND (VERTEX3D EFFECT)
+    // ============================================================
+    const initStarfield = () => {
+      const canvas = document.getElementById('bg-particle-canvas');
+      if (!canvas) return;
+      
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+      camera.position.z = 30;
+      
+      const renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      
+      // Particles Geometry
+      const starGeom = new THREE.BufferGeometry();
+      const starCount = 700;
+      const positions = [];
+      
+      for(let i = 0; i < starCount; i++) {
+        positions.push(
+          (Math.random() - 0.5) * 90,
+          (Math.random() - 0.5) * 90,
+          (Math.random() - 0.5) * 90
+        );
+      }
+      
+      starGeom.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+      
+      const starMat = new THREE.PointsMaterial({
+        color: 0x00e5ff,
+        size: 0.14,
+        transparent: true,
+        opacity: 0.35,
+        blending: THREE.AdditiveBlending
+      });
+      
+      themeUpdatables.push({
+        type: 'points',
+        mat: starMat,
+        darkColor: 0x00e5ff,
+        lightColor: 0x6366f1,
+        darkOpacity: 0.35,
+        lightOpacity: 0.75
+      });
+      
+      const starField = new THREE.Points(starGeom, starMat);
+      scene.add(starField);
+      
+      let mx = 0, my = 0;
+      window.addEventListener('mousemove', (e) => {
+        mx = (e.clientX - window.innerWidth/2) / window.innerWidth * 4;
+        my = (e.clientY - window.innerHeight/2) / window.innerHeight * 4;
+      });
+      
+      const tick = () => {
+        requestAnimationFrame(tick);
+        starField.rotation.y += 0.0006;
+        starField.rotation.x += 0.0003;
+        
+        // Mouse shift
+        starField.position.x += (mx - starField.position.x) * 0.05;
+        starField.position.y += (-my - starField.position.y) * 0.05;
+        
+        // Scroll displacement
+        const scrollPercent = window.scrollY / Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        starField.rotation.z = scrollPercent * 1.5;
+        
+        renderer.render(scene, camera);
+      };
+      tick();
+      
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+    };
+
+    // ============================================================
+    // THREE.JS CORE 2: HERO CANVAS (GLOWING SPHERE NODE CORE)
+    // ============================================================
+    const initHeroScene = () => {
+      const el = document.getElementById('canvas-hero-3d');
+      if (!el) return;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(60, el.clientWidth / el.clientHeight, 0.1, 100);
+      camera.position.z = 12;
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setSize(el.clientWidth, el.clientHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      el.appendChild(renderer.domElement);
+
+      // Light
+      const ambient = new THREE.AmbientLight(0xffffff, 0.35);
+      scene.add(ambient);
+
+      const light1 = new THREE.PointLight(0x00e5ff, 2.5, 30);
+      light1.position.set(5, 5, 5);
+      scene.add(light1);
+
+      // Sphere Core Particles
+      const geom = new THREE.BufferGeometry();
+      const count = 400;
+      const positions = [];
+      for (let i = 0; i < count; i++) {
+        const theta = THREE.MathUtils.randFloat(0, Math.PI * 2);
+        const phi = THREE.MathUtils.randFloat(0, Math.PI);
+        const radius = 3.8 + Math.random() * 0.4;
+        
+        positions.push(
+          radius * Math.sin(phi) * Math.cos(theta),
+          radius * Math.sin(phi) * Math.sin(theta),
+          radius * Math.cos(phi)
+        );
+      }
+      geom.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+
+      const mat = new THREE.PointsMaterial({
+        color: 0x00e5ff,
+        size: 0.08,
+        transparent: true,
+        opacity: 0.8
+      });
+      
+      themeUpdatables.push({
+        type: 'points',
+        mat: mat,
+        darkColor: 0x00e5ff,
+        lightColor: 0x00acc1,
+        darkOpacity: 0.8,
+        lightOpacity: 0.95
+      });
+      
+      const points = new THREE.Points(geom, mat);
+      scene.add(points);
+
+      // Mouse listener
+      let mx = 0, my = 0;
+      window.addEventListener('mousemove', (e) => {
+        mx = (e.clientX - window.innerWidth / 2) / 250;
+        my = (e.clientY - window.innerHeight / 2) / 250;
+      });
+
+      const tick = () => {
+        requestAnimationFrame(tick);
+        points.rotation.y += 0.003;
+        points.rotation.x += 0.001;
+        points.rotation.y += (mx - points.rotation.y) * 0.05;
+        points.rotation.x += (my - points.rotation.x) * 0.05;
+        renderer.render(scene, camera);
+      };
+      tick();
+
+      window.addEventListener('resize', () => {
+        camera.aspect = el.clientWidth / el.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(el.clientWidth, el.clientHeight);
+      });
+    };
+
+    // ============================================================
+    // THREE.JS CORE 3: NETWORK TOPOLOGY SHOWCASE
+    // ============================================================
+    const initShowcaseScene = () => {
+      const el = document.getElementById('canvas-showcase-3d');
+      if (!el) return;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(55, el.clientWidth / el.clientHeight, 0.1, 100);
+      camera.position.z = 15;
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setSize(el.clientWidth, el.clientHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      el.appendChild(renderer.domElement);
+
+      const ambient = new THREE.AmbientLight(0xffffff, 0.3);
+      scene.add(ambient);
+
+      const pointLight = new THREE.PointLight(0xc084fc, 2.5, 30);
+      pointLight.position.set(5, 5, 8);
+      scene.add(pointLight);
+
+      const network = new THREE.Group();
+      scene.add(network);
+
+      const nodeGeom = new THREE.SphereGeometry(0.26, 12, 12);
+      const nodeMat = new THREE.MeshPhongMaterial({
+        color: 0xffffff,
+        emissive: 0xc084fc,
+        shininess: 90
+      });
+
+      themeUpdatables.push({
+        type: 'mesh',
+        mat: nodeMat,
+        darkColor: 0xffffff,
+        lightColor: 0x1e293b,
+        darkEmissive: 0xc084fc,
+        lightEmissive: 0x7c3aed
+      });
+
+      // Generate 25 points
+      const nodes = [];
+      for (let i = 0; i < 25; i++) {
+        const mesh = new THREE.Mesh(nodeGeom, nodeMat);
+        mesh.position.set(
+          (Math.random() - 0.5) * 12,
+          (Math.random() - 0.5) * 12,
+          (Math.random() - 0.5) * 12
+        );
+        network.add(mesh);
+        nodes.push({
+          mesh: mesh,
+          v: new THREE.Vector3(
+            (Math.random() - 0.5) * 0.015,
+            (Math.random() - 0.5) * 0.015,
+            (Math.random() - 0.5) * 0.015
+          )
+        });
+      }
+
+      // Lines & flowing packets
+      const lineMat = new THREE.LineBasicMaterial({ color: 0xc084fc, transparent: true, opacity: 0.25 });
+
+      themeUpdatables.push({
+        type: 'line',
+        mat: lineMat,
+        darkColor: 0xc084fc,
+        lightColor: 0x7c3aed,
+        darkOpacity: 0.25,
+        lightOpacity: 0.45
+      });
+      let lineGeom = new THREE.BufferGeometry();
+      let lines = new THREE.LineSegments(lineGeom, lineMat);
+      network.add(lines);
+
+      // Packets
+      const packetGeom = new THREE.SphereGeometry(0.09, 8, 8);
+      const packetMat = new THREE.MeshBasicMaterial({ color: 0x00e5ff });
+
+      themeUpdatables.push({
+        type: 'points',
+        mat: packetMat,
+        darkColor: 0x00e5ff,
+        lightColor: 0x00acc1
+      });
+      const packets = [];
+      for (let i = 0; i < 6; i++) {
+        const mesh = new THREE.Mesh(packetGeom, packetMat);
+        network.add(mesh);
+        packets.push({
+          mesh: mesh,
+          source: null,
+          target: null,
+          progress: 0,
+          speed: 0.007 + Math.random() * 0.006
+        });
+      }
+
+      const resetRoute = (p) => {
+        const n1 = Math.floor(Math.random() * nodes.length);
+        let n2 = Math.floor(Math.random() * nodes.length);
+        while (n1 === n2) n2 = Math.floor(Math.random() * nodes.length);
+        p.source = nodes[n1].mesh.position;
+        p.target = nodes[n2].mesh.position;
+        p.progress = 0;
+      };
+      packets.forEach(resetRoute);
+
+      let mx = 0, my = 0;
+      window.addEventListener('mousemove', (e) => {
+        mx = (e.clientX - window.innerWidth / 2) / 200;
+        my = (e.clientY - window.innerHeight / 2) / 200;
+      });
+
+      const tick = () => {
+        requestAnimationFrame(tick);
+        network.rotation.y += 0.0006;
+        network.rotation.y += (mx - network.rotation.y) * 0.05;
+        network.rotation.x += (my - network.rotation.x) * 0.05;
+
+        // Move nodes
+        nodes.forEach(node => {
+          node.mesh.position.add(node.v);
+          const limit = 5.8;
+          if (Math.abs(node.mesh.position.x) > limit) node.v.x *= -1;
+          if (Math.abs(node.mesh.position.y) > limit) node.v.y *= -1;
+          if (Math.abs(node.mesh.position.z) > limit) node.v.z *= -1;
+        });
+
+        // Reconnect lines
+        const pos = [];
+        for (let i = 0; i < nodes.length; i++) {
+          for (let j = i + 1; j < nodes.length; j++) {
+            if (nodes[i].mesh.position.distanceTo(nodes[j].mesh.position) < 4.5) {
+              pos.push(
+                nodes[i].mesh.position.x, nodes[i].mesh.position.y, nodes[i].mesh.position.z,
+                nodes[j].mesh.position.x, nodes[j].mesh.position.y, nodes[j].mesh.position.z
+              );
+            }
+          }
+        }
+
+        network.remove(lines);
+        lineGeom = new THREE.BufferGeometry();
+        lineGeom.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+        lines = new THREE.LineSegments(lineGeom, lineMat);
+        network.add(lines);
+
+        // Move packets
+        packets.forEach(packet => {
+          packet.progress += packet.speed;
+          if (packet.progress >= 1) {
+            resetRoute(packet);
+          } else {
+            packet.mesh.position.lerpVectors(packet.source, packet.target, packet.progress);
+          }
+        });
+
+        renderer.render(scene, camera);
+      };
+      tick();
+
+      window.addEventListener('resize', () => {
+        camera.aspect = el.clientWidth / el.clientHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(el.clientWidth, el.clientHeight);
+      });
+    };
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initStarfield();
+      initHeroScene();
+      initShowcaseScene();
+      handleThemeToggle();
+      initProcessSimulator();
+      handleOperatorSession();
+    });
+  </script>
+</body>
+</html>
