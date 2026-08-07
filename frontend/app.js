@@ -23,7 +23,9 @@ const elements = {
   btnResendOtp: document.getElementById('btn-resend-otp'),
   btnBackToMobile: document.getElementById('btn-back-to-mobile'),
   countdownDisplay: document.getElementById('countdown'),
-  botLink: document.getElementById('bot-link')
+  botLink: document.getElementById('bot-link'),
+  botLinkAlert: document.getElementById('bot-link-alert'),
+  registrationBanner: document.getElementById('registration-alert-banner')
 };
 
 // Initialize Application
@@ -36,6 +38,13 @@ document.addEventListener('DOMContentLoaded', () => {
 function setupEventListeners() {
   // Mobile form submission
   elements.requestForm.addEventListener('submit', handleSendOTP);
+
+  // Clear registration error on input change
+  elements.mobileInput.addEventListener('input', () => {
+    if (elements.registrationBanner) {
+      elements.registrationBanner.classList.remove('error-visible');
+    }
+  });
 
   // OTP form submission
   elements.verifyForm.addEventListener('submit', handleVerifyOTP);
@@ -82,10 +91,15 @@ async function fetchBotStatus() {
   try {
     const res = await fetch('/bot-status');
     const data = await res.json();
+
     if (data.success && data.bot) {
       state.botUsername = data.bot.username;
       elements.botLink.innerText = `@${state.botUsername}`;
       elements.botLink.href = `https://t.me/${state.botUsername}`;
+      if (elements.botLinkAlert) {
+        elements.botLinkAlert.innerText = `@${state.botUsername}`;
+        elements.botLinkAlert.href = `https://t.me/${state.botUsername}`;
+      }
       if (data.bot.polling) {
         console.log(`🤖 Connected to active Telegram Bot: @${state.botUsername}`);
       } else {
@@ -106,6 +120,9 @@ function switchView(view) {
     elements.requestView.classList.add('active');
     elements.mobileInput.focus();
     clearInterval(state.timerInterval);
+    if (elements.registrationBanner) {
+      elements.registrationBanner.classList.remove('error-visible');
+    }
   } else if (view === 'verify') {
     elements.requestView.style.display = 'none';
     elements.verifyView.style.display = 'block';
@@ -134,6 +151,10 @@ async function handleSendOTP(event) {
   state.mobile = mobile;
   setLoadingState('send', true);
 
+  if (elements.registrationBanner) {
+    elements.registrationBanner.classList.remove('error-visible');
+  }
+
   try {
     const response = await fetch('/sendOTP', {
       method: 'POST',
@@ -148,6 +169,13 @@ async function handleSendOTP(event) {
       switchView('verify');
     } else {
       showToast(data.message || 'Failed to send OTP.', 'error');
+      if (response.status === 404 && elements.registrationBanner) {
+        elements.registrationBanner.classList.add('error-visible');
+        elements.registrationBanner.classList.add('highlight-shake');
+        setTimeout(() => {
+          elements.registrationBanner.classList.remove('highlight-shake');
+        }, 1500);
+      }
     }
   } catch (err) {
     console.error('Send OTP Error:', err);

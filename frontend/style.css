@@ -2273,4 +2273,70 @@ body.light-mode .section-container-highlight {
   }
 }
 
+/* Registration alert banner base classes */
+.registration-alert-banner {
+  display: none;
+  gap: 10px;
+  background: rgba(0, 229, 255, 0.05);
+  border: 1px solid rgba(0, 229, 255, 0.15);
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+  margin-bottom: 1.25rem;
+  align-items: flex-start;
+  transition: all 0.3s ease;
+}
+
+.registration-alert-banner svg {
+  color: var(--accent-blue);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.registration-alert-banner a {
+  color: var(--accent-blue);
+  font-weight: 700;
+  text-decoration: underline;
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 0.9rem;
+}
+
+.registration-alert-banner.error-visible {
+  display: flex !important;
+  border-color: rgba(255, 171, 0, 0.8) !important;
+  background: rgba(255, 171, 0, 0.12) !important;
+  box-shadow: 0 0 15px rgba(255, 171, 0, 0.25);
+}
+
+.registration-alert-banner.error-visible svg {
+  color: rgba(255, 171, 0, 1) !important;
+}
+
+.registration-alert-banner.error-visible a {
+  color: rgba(255, 171, 0, 1) !important;
+}
+
+/* Highlight animation for registration alert banner */
+.registration-alert-banner.highlight-shake {
+  animation: banner-shake 0.6s ease-in-out, banner-glow 1.5s ease-in-out infinite alternate;
+  border-color: rgba(255, 171, 0, 0.8) !important;
+  background: rgba(255, 171, 0, 0.12) !important;
+  box-shadow: 0 0 15px rgba(255, 171, 0, 0.25);
+}
+
+@keyframes banner-shake {
+  0%, 100% { transform: translateX(0); }
+  15%, 45%, 75% { transform: translateX(-6px); }
+  30%, 60%, 90% { transform: translateX(6px); }
+}
+
+@keyframes banner-glow {
+  0% { box-shadow: 0 0 5px rgba(255, 171, 0, 0.1); }
+  100% { box-shadow: 0 0 20px rgba(255, 171, 0, 0.4); }
+}
+
+
 

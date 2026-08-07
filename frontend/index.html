@@ -758,6 +758,18 @@ line vty 0 4
 
         <!-- STEP A: REQUEST OTP -->
         <div id="step-request" class="step-view active">
+          <!-- Registration Alert Banner -->
+          <div class="registration-alert-banner" id="registration-alert-banner">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
+            </svg>
+            <div>
+              <strong style="color: #fff; font-weight: 700; display: block; margin-bottom: 3px;">📢 First time here?</strong>
+              <span>You must <b>register first</b>. Click the link below to open our Telegram Bot:</span><br>
+              <a href="#" id="bot-link-alert" target="_blank" rel="noopener">@NetworkOtpLogin_bot</a>
+            </div>
+          </div>
+
           <form id="request-form">
             <div class="form-group" style="margin-bottom: 1.25rem;">
               <label class="form-label" for="mobile-number" style="display: block; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 6px; font-weight: 600;">Mobile Number</label>
